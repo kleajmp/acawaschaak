@@ -181,7 +181,7 @@
       h += `<tr class="${id === cur ? 'current' : ''}"><td>${i + 1}</td><td>${sw(p)} ${esc(p.name)}${id === state.kingId ? ' 👑' : ''}${p.skipNext ? ' ⏸' : ''}</td>` +
         `<td>${p.stats.captures}</td><td>${p.stats.captured}</td><td>${p.stats.crowned}</td></tr>`;
     });
-    $('players').innerHTML = h + '</table>';
+    $('players').innerHTML = '<h3>Spelers</h3>' + h + '</table>';
   }
 
   function renderLog() {

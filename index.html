@@ -4,13 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AcaWaSchaak – De Koninklijke Escapade</title>
-<link rel="stylesheet" href="css/style.css?v=3.5">
+<link rel="stylesheet" href="css/style.css?v=4.0">
 </head>
 <body>
 <header>
-  <h1>De Koninklijke Escapade <small style="font-weight:400;opacity:.6">v3.5</small></h1>
+  <img class="logo" src="img/logo-wit.svg?v=4.0" alt="ACAWA">
+  <h1>De Koninklijke Escapade <small>v4.0</small></h1>
   <nav>
-    <button id="btn-undo" class="secondary" hidden>↶ Laatste zet ongedaan maken</button>
+    <button id="btn-undo" class="secondary" title="Laatste zet ongedaan maken" hidden>↶ undo</button>
     <button id="btn-new" class="secondary" hidden>Nieuw spel</button>
   </nav>
 </header>
@@ -26,16 +27,16 @@
 </section>
 
 <main id="game" hidden>
-  <div id="board-wrap"><div id="board"></div></div>
-  <div id="panel">
+  <aside id="players" class="side"></aside>
+  <section id="center">
+    <div id="board"></div>
     <div id="status"></div>
     <div id="actions"></div>
-    <div id="players"></div>
-    <details id="log-wrap" open><summary>Verloop</summary><ol id="log" reversed></ol></details>
-  </div>
+  </section>
+  <aside id="log-wrap" class="side"><h3>Verloop</h3><ol id="log" reversed></ol></aside>
 </main>
 
-<script src="js/engine.js?v=3.5"></script>
-<script src="js/ui.js?v=3.5"></script>
+<script src="js/engine.js?v=4.0"></script>
+<script src="js/ui.js?v=4.0"></script>
 </body>
 </html>
