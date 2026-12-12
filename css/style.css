@@ -1,3 +1,10 @@
+/* Officiële ACAWA-fonts (staan op de server in /fonts). Light 300, Book 400, Medium 500. */
+@font-face { font-family: "Acawafont"; src: url("../fonts/Acawafont-Light.woff") format("woff"); font-weight: 300; font-style: normal; font-display: swap; }
+@font-face { font-family: "Acawafont"; src: url("../fonts/Acawafont-LightOblique.woff") format("woff"); font-weight: 300; font-style: italic; font-display: swap; }
+@font-face { font-family: "Acawafont"; src: url("../fonts/Acawafont-Book.woff") format("woff"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Acawafont"; src: url("../fonts/Acawafont-BookOblique.woff") format("woff"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Acawafont"; src: url("../fonts/Acawafont-Medium.woff") format("woff"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Acawafont"; src: url("../fonts/Acawafont-MediumOblique.woff") format("woff"); font-weight: 500; font-style: italic; font-display: swap; }
 * { box-sizing: border-box; }
 :root {
   --header-h: 60px;
@@ -7,16 +14,16 @@
   --accent: #2f5d8a;
 }
 html, body { height: 100%; }
-body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: #eef1f4; color: #222; }
+body { margin: 0; font-family: "Acawafont", system-ui, -apple-system, "Segoe UI", sans-serif; background: #eef1f4; color: #222; }
 
 /* ---------- Header: logo links, titel gecentreerd, knoppen rechts ---------- */
 header { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 1rem;
   height: var(--header-h); padding: 0 1rem; background: #2b3440; color: #fff; }
 header .logo { height: 34px; width: auto; flex: none; }
-header h1 { position: absolute; left: 50%; transform: translateX(-50%); margin: 0; font-size: 1.3rem; font-weight: 600; white-space: nowrap; pointer-events: none; }
+header h1 { position: absolute; left: 50%; transform: translateX(-50%); margin: 0; font-size: 1.3rem; font-weight: 500; white-space: nowrap; pointer-events: none; }
 header h1 small { font-weight: 400; opacity: .6; font-size: .8em; }
 header nav { display: flex; gap: .5rem; flex: none; }
-button { font: inherit; padding: .5rem 1rem; border: 0; border-radius: 6px; background: var(--accent); color: #fff; cursor: pointer; }
+button { font: inherit; text-transform: lowercase; padding: .5rem 1rem; border: 0; border-radius: 6px; background: var(--accent); color: #fff; cursor: pointer; }
 button:hover { filter: brightness(1.1); }
 button.secondary { background: #55606d; }
 button:disabled { opacity: .4; cursor: default; }
@@ -74,7 +81,7 @@ button:disabled { opacity: .4; cursor: default; }
 .cell.target:hover { outline: 3px solid #2e7d32; outline-offset: -3px; z-index: 1; }
 
 .piece { position: relative; height: 78%; aspect-ratio: 1; border-radius: 50%; border: 2px solid #0008; display: flex; align-items: center; justify-content: center;
-  font-weight: 700; font-size: 2vmin; color: #000; text-shadow: 0 0 2px #fff, 0 0 2px #fff; box-shadow: 0 2px 3px #0004; z-index: 2; }
+  font-weight: 500; font-size: 2vmin; color: #000; text-shadow: 0 0 2px #fff, 0 0 2px #fff; box-shadow: 0 2px 3px #0004; z-index: 2; }
 .piece.active { outline: 3px solid #000; outline-offset: 2px; animation: pulse 1.2s infinite; }
 .piece .crown { position: absolute; top: -45%; font-size: 3vmin; text-shadow: 0 0 3px #fff; }
 @keyframes pulse { 50% { outline-color: #0000; } }
@@ -88,10 +95,13 @@ button:disabled { opacity: .4; cursor: default; }
 #players table { width: 100%; border-collapse: collapse; font-size: .9rem; }
 #players td, #players th { padding: .2rem .3rem; text-align: left; }
 #players tr.current { background: #dce8f5; }
-.winner { font-size: 1.2rem; font-weight: 700; color: #2e7d32; }
+.winner { font-size: 1.2rem; color: #2e7d32; }
 
 @media (max-width: 760px) { header h1 { display: none; } }
 @media (max-width: 600px) {
   header .logo { height: 22px; }
   header button { padding: .35rem .6rem; font-size: .85rem; }
 }
+
+/* Acawafont heeft geen Bold: gebruik Medium voor vet. */
+b, strong, th, h1, h2, h3, .winner { font-weight: 500; }
