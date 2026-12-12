@@ -97,7 +97,11 @@ button:disabled { opacity: .4; cursor: default; }
 #players tr.current { background: #dce8f5; }
 .winner { font-size: 1.2rem; color: #2e7d32; }
 
-@media (max-width: 760px) { header h1 { display: none; } }
+/* Smal/verticaal scherm: logo + knoppen op regel 1, titel + versie op regel 2 */
+@media (max-width: 760px) {
+  header { flex-wrap: wrap; height: auto; padding: .5rem .8rem; row-gap: .3rem; }
+  header h1 { position: static; transform: none; order: 3; flex-basis: 100%; font-size: 1rem; white-space: normal; }
+}
 @media (max-width: 600px) {
   header .logo { height: 22px; }
   header button { padding: .35rem .6rem; font-size: .85rem; }
