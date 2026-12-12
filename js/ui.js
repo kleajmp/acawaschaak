@@ -97,7 +97,8 @@
       for (let c = 1; c <= E.SIZE; c++) {
         const cell = document.createElement('div');
         cell.className = 'cell' + ((r + c) % 2 ? ' dark' : '');
-        if (E.isCorner(r, c)) { cell.classList.add('corner'); cell.insertAdjacentHTML('beforeend', '<span class="mark">⇱</span>'); }
+        if (E.isCorner(r, c)) { cell.classList.add('corner'); const rot = r === 1 ? (c === 1 ? 0 : 90) : (c === 1 ? 270 : 180);
+          cell.insertAdjacentHTML('beforeend', `<span class="mark" style="transform:rotate(${rot}deg)">⇱</span>`); }
         if (E.isThrone(r, c)) { cell.classList.add('throne'); cell.insertAdjacentHTML('beforeend', '<span class="mark">♔</span>'); }
         const st = E.startAt(r, c);
         if (st) cell.insertAdjacentHTML('beforeend', `<span class="tri ${st.edge}"></span>`);
