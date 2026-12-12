@@ -61,9 +61,18 @@
   }
 
   // ---------- Bord ----------
-  function initials(name) {
+  function baseLabel(name) {
     const parts = name.split(/\s+/).filter(Boolean);
+    if (parts.length > 1 && /^\d+$/.test(parts[parts.length - 1])) return (parts[0][0] + parts[parts.length - 1]).toUpperCase();
     return (parts.length > 1 ? parts[0][0] + parts[1][0] : name.slice(0, 2)).toUpperCase();
+  }
+  // Uniek label per speler: bij dubbele initialen komt het spelersnummer erachter.
+  function initials(name) {
+    const mine = baseLabel(name);
+    const same = state.players.filter(p => baseLabel(p.name) === mine);
+    if (same.length < 2) return mine;
+    const idx = state.players.findIndex(p => p.name === name);
+    return mine.slice(0, 1) + (idx + 1);
   }
 
   function targets() {
