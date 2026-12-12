@@ -115,10 +115,22 @@
     };
     switch (piece) {
       case 'pion': {
+        // Zoals in het echte schaken: recht vooruit stappen (niet slaan),
+        // schuin vooruit enkel om te slaan. Vanaf een startdriehoek mag de
+        // eerste stap 2 vakjes zijn (beide vakjes leeg), behalve tijdens de shock-straf.
         const [fr, fc] = FORWARD[p.edge];
-        // recht vooruit en de twee schuine vakjes vooruit
-        step(fr, fc);
-        if (fr !== 0) { step(fr, 1); step(fr, -1); } else { step(1, fc); step(-1, fc); }
+        const empty = (r, c) => inside(r, c) && !occupant(s, r, c);
+        if (empty(p.r + fr, p.c + fc)) {
+          out.push({ r: p.r + fr, c: p.c + fc, capture: null });
+          const onStart = !!startAt(p.r, p.c) && !p.shock;
+          if (onStart && empty(p.r + 2 * fr, p.c + 2 * fc)) out.push({ r: p.r + 2 * fr, c: p.c + 2 * fc, capture: null });
+        }
+        const diags = fr !== 0 ? [[fr, 1], [fr, -1]] : [[1, fc], [-1, fc]];
+        diags.forEach(([a, b]) => {
+          const r = p.r + a, c = p.c + b;
+          const o = inside(r, c) ? occupant(s, r, c) : null;
+          if (o) out.push({ r, c, capture: o.id });
+        });
         break;
       }
       case 'paard': KNIGHT.forEach(([a, b]) => step(a, b)); break;
