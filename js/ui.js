@@ -158,7 +158,7 @@
     if (state.kingId === null) role = 'race naar de kroon';
     let txt = `${sw(p)} <span>Aan zet: <b>${esc(p.name)}</b> <small>(${role}, beurt ${state.turn + 1})</small></span>`;
     if (state.die) txt += ` <span class="die" title="${E.PIECE_LABEL[state.die]}">${E.PIECE_SYMBOL[state.die]}</span>`;
-    if (state.piece && state.step !== 'choose') txt += ` <span>speelt als <b>${E.PIECE_LABEL[state.piece]}</b>${p.shock ? ' (shock-straf)' : ''}</span>`;
+    if (state.piece && state.step !== 'choose') txt += ` <span>speelt als <b>${E.PIECE_LABEL[state.piece]}</b></span>`;
     st.innerHTML = txt;
 
     if (state.step === 'roll') btn('🎲 Gooi de dobbelsteen', () => act(() => E.roll(state) !== null, false));
@@ -178,7 +178,7 @@
     let h = '<table><tr><th>#</th><th>Speler</th><th>Geslagen</th><th>Gepakt</th><th>Kroon</th></tr>';
     state.order.forEach((id, i) => {
       const p = state.players[id];
-      h += `<tr class="${id === cur ? 'current' : ''}"><td>${i + 1}</td><td>${sw(p)} ${esc(p.name)}${id === state.kingId ? ' 👑' : ''}${p.shock ? ' 😵' : ''}</td>` +
+      h += `<tr class="${id === cur ? 'current' : ''}"><td>${i + 1}</td><td>${sw(p)} ${esc(p.name)}${id === state.kingId ? ' 👑' : ''}${p.skipNext ? ' ⏸' : ''}</td>` +
         `<td>${p.stats.captures}</td><td>${p.stats.captured}</td><td>${p.stats.crowned}</td></tr>`;
     });
     $('players').innerHTML = h + '</table>';

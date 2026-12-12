@@ -42,7 +42,7 @@
     rng = rng || Math.random;
     if (names.length < 4 || names.length > 16) throw new Error('4 tot 16 spelers');
     const players = names.map((name, i) => ({
-      id: i, name, color: COLORS[i], r: null, c: null, edge: null, shock: false,
+      id: i, name, color: COLORS[i], r: null, c: null, edge: null, skipNext: false,
       stats: { captures: 0, captured: 0, crowned: 0, noMove: 0 }
     }));
     return {
@@ -117,12 +117,12 @@
       case 'pion': {
         // Zoals in het echte schaken: recht vooruit stappen (niet slaan),
         // schuin vooruit enkel om te slaan. Vanaf een startdriehoek mag de
-        // eerste stap 2 vakjes zijn (beide vakjes leeg), behalve tijdens de shock-straf.
+        // eerste stap 2 vakjes zijn (beide vakjes leeg).
         const [fr, fc] = FORWARD[p.edge];
         const empty = (r, c) => inside(r, c) && !occupant(s, r, c);
         if (empty(p.r + fr, p.c + fc)) {
           out.push({ r: p.r + fr, c: p.c + fc, capture: null });
-          const onStart = !!startAt(p.r, p.c) && !p.shock;
+          const onStart = !!startAt(p.r, p.c);
           if (onStart && empty(p.r + 2 * fr, p.c + 2 * fc)) out.push({ r: p.r + 2 * fr, c: p.c + 2 * fc, capture: null });
         }
         const diags = fr !== 0 ? [[fr, 1], [fr, -1]] : [[1, fc], [-1, fc]];
@@ -143,11 +143,19 @@
   }
 
   function startTurn(s) {
+    // Wie geslagen werd en een nieuw startvak koos, slaat zijn eerstvolgende beurt over.
+    let guard = 0;
+    while (s.players[currentPlayerId(s)].skipNext && guard++ < s.order.length) {
+      const q = s.players[currentPlayerId(s)];
+      q.skipNext = false;
+      addLog(s, `${q.name} slaat deze beurt over (net herstart).`);
+      s.turn++;
+      s.current = (s.current + 1) % s.order.length;
+    }
     const pid = currentPlayerId(s);
     const p = s.players[pid];
     s.die = null; s.piece = null;
     if (pid === s.kingId) { s.piece = 'koning'; s.step = 'move'; }
-    else if (p.shock) { s.piece = 'pion'; s.step = 'move'; }
     else { s.step = 'roll'; }
     if (s.step === 'move' && legalMoves(s, pid, s.piece).length === 0) s.step = 'nomove';
   }
@@ -196,8 +204,6 @@
     const p = s.players[pid];
     const m = legalMoves(s, pid, s.piece).find(x => x.r === r && x.c === c);
     if (!m) return false;
-    const wasShock = p.shock;
-    p.shock = false;
     p.r = r; p.c = c;
     let msg = `${p.name} zet als ${PIECE_LABEL[s.piece]} naar (${r},${c})`;
 
@@ -207,7 +213,6 @@
       victim.r = null; victim.c = null;
       if (victim.id === s.kingId) {
         s.kingId = pid; s.crownChanges++; p.stats.crowned++;
-        victim.shock = true;
         addLog(s, `${msg} en slaat Koning ${victim.name}! ${p.name} is de nieuwe Koning.`);
       } else {
         addLog(s, `${msg} en slaat ${victim.name}.`);
@@ -222,7 +227,7 @@
       s.respawn = { playerId: victim.id, options };
       s.phase = 'respawn';
     } else {
-      addLog(s, msg + (wasShock ? ' (shock-straf).' : '.'));
+      addLog(s, msg + '.');
     }
 
     if (s.kingId === null && isThrone(r, c)) {
@@ -244,6 +249,7 @@
     if (!opt || occupant(s, r, c)) return false;
     const v = s.players[s.respawn.playerId];
     v.r = r; v.c = c; v.edge = opt.edge;
+    v.skipNext = true;
     addLog(s, `${v.name} herstart op startvak (${r},${c}).`);
     s.respawn = null;
     s.phase = 'play';
@@ -255,7 +261,6 @@
     if (s.phase !== 'play' || s.step !== 'nomove') return false;
     const p = s.players[currentPlayerId(s)];
     p.stats.noMove++;
-    if (p.shock) p.shock = false;
     addLog(s, `${p.name} heeft geen geldige zet en slaat de beurt over.`);
     endTurn(s);
     return true;
