@@ -15,13 +15,15 @@
   function load() {
     try {
       const d = JSON.parse(localStorage.getItem(STORE));
-      if (d && d.state) { state = d.state; history = d.history || []; return true; }
+      if (d && d.state) { state = d.state; history = (d.history || []).slice(-1); return true; }
     } catch (e) { /* negeren */ }
     return false;
   }
-  function act(fn) {
+  // Alleen de laatste zet/plaatsing kan ongedaan gemaakt worden, en nooit een worp:
+  // na een worp (of Joker-keuze) wordt de geschiedenis gewist, zodat niemand opnieuw kan gooien.
+  function act(fn, undoable) {
     const snap = JSON.stringify(state);
-    if (fn()) { history.push(snap); save(); render(); }
+    if (fn()) { history = undoable === false ? [] : [snap]; save(); render(); }
   }
 
   // ---------- Setup ----------
@@ -149,9 +151,9 @@
     if (state.piece && state.step !== 'choose') txt += ` <span>speelt als <b>${E.PIECE_LABEL[state.piece]}</b>${p.shock ? ' (shock-straf)' : ''}</span>`;
     st.innerHTML = txt;
 
-    if (state.step === 'roll') btn('🎲 Gooi de dobbelsteen', () => act(() => E.roll(state) !== null));
+    if (state.step === 'roll') btn('🎲 Gooi de dobbelsteen', () => act(() => E.roll(state) !== null, false));
     if (state.step === 'choose') {
-      E.PIECES.forEach(pc => btn(`${E.PIECE_SYMBOL[pc]} ${E.PIECE_LABEL[pc]}`, () => act(() => E.choosePiece(state, pc))));
+      E.PIECES.forEach(pc => btn(`${E.PIECE_SYMBOL[pc]} ${E.PIECE_LABEL[pc]}`, () => act(() => E.choosePiece(state, pc), false)));
     }
     if (state.step === 'move') {
       const s = document.createElement('span');

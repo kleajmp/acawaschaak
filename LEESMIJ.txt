@@ -11,4 +11,4 @@ Spelen:
 - Gooi de dobbelsteen, kies bij een Joker zelf het stuk, en klik dan op een groen gemarkeerd vak.
   Een rode ring betekent dat je daar een speler slaat.
 - Het spel wordt automatisch bewaard in de browser. Na herladen speel je gewoon verder.
-- "Zet ongedaan maken" zet de laatste handeling terug (handig bij een misklik).
+- "Laatste zet ongedaan maken" zet enkel de laatste zet terug (bij een misklik). De worp blijft staan: opnieuw gooien kan niet.
