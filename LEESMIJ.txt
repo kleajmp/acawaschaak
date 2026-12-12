@@ -1,0 +1,14 @@
+AcaWaSchaak – De Koninklijke Escapade (speelbare testversie)
+
+Installeren op Apache:
+1. Upload de volledige map "acawaschaak" (index.html, css/, js/) naar je webserver, bv. naar /var/www/html/acawaschaak/.
+2. Surf naar http://jouw-server/acawaschaak/
+Er is geen PHP of database nodig. Je kunt index.html ook gewoon lokaal openen in een browser.
+
+Spelen:
+- Kies het aantal spelers (4-16) en vul de namen in. Elke speler krijgt automatisch een kleur.
+- De computer bepaalt de volgorde. In die volgorde klikt iedereen op een vrije startdriehoek.
+- Gooi de dobbelsteen, kies bij een Joker zelf het stuk, en klik dan op een groen gemarkeerd vak.
+  Een rode ring betekent dat je daar een speler slaat.
+- Het spel wordt automatisch bewaard in de browser. Na herladen speel je gewoon verder.
+- "Zet ongedaan maken" zet de laatste handeling terug (handig bij een misklik).

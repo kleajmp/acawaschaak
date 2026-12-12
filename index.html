@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AcaWaSchaak – De Koninklijke Escapade</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <h1>De Koninklijke Escapade</h1>
+  <nav>
+    <button id="btn-undo" class="secondary" hidden>↶ Zet ongedaan maken</button>
+    <button id="btn-new" class="secondary" hidden>Nieuw spel</button>
+  </nav>
+</header>
+
+<section id="setup">
+  <h2>Nieuw spel</h2>
+  <label>Aantal spelers (4 tot 16):
+    <input id="count" type="number" min="4" max="16" value="4">
+  </label>
+  <div id="names"></div>
+  <button id="btn-start">Start het spel</button>
+  <p class="hint">De computer bepaalt willekeurig de spelvolgorde. In die volgorde kiest iedereen een vrije startdriehoek.</p>
+</section>
+
+<main id="game" hidden>
+  <div id="board-wrap"><div id="board"></div></div>
+  <div id="panel">
+    <div id="status"></div>
+    <div id="actions"></div>
+    <div id="players"></div>
+    <details id="log-wrap" open><summary>Verloop</summary><ol id="log" reversed></ol></details>
+  </div>
+</main>
+
+<script src="js/engine.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>
