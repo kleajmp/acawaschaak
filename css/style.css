@@ -103,9 +103,21 @@ button:disabled { opacity: .4; cursor: default; }
   header h1 { position: static; transform: none; order: 3; flex-basis: 100%; font-size: 1rem; white-space: normal; }
 }
 @media (max-width: 600px) {
-  header .logo { height: 22px; }
-  header button { padding: .35rem .6rem; font-size: .85rem; }
+  header .logo { height: 20px; }
+  header nav { gap: .3rem; }
+  header button { padding: .3rem .5rem; font-size: .8rem; }
 }
 
 /* Acawafont heeft geen Bold: gebruik Medium voor vet. */
 b, strong, th, h1, h2, h3, .winner { font-weight: 500; }
+
+/* ---------- Spelregels (v4.3) ---------- */
+#rules { width: min(92vw, 720px); max-height: 85vh; padding: 0; border: 0; border-radius: 12px; box-shadow: 0 10px 40px #0005; font: inherit; color: #222; }
+#rules::backdrop { background: #0008; }
+#rules .rules-head { position: sticky; top: 0; display: flex; justify-content: space-between; align-items: center; padding: .8rem 1.2rem; background: #2b3440; color: #fff; }
+#rules .rules-head h2 { margin: 0; font-size: 1.2rem; }
+#rules .rules-body { padding: .4rem 1.4rem 1.2rem; line-height: 1.45; }
+#rules h3 { margin: 1rem 0 .3rem; font-size: 1.05rem; color: var(--accent); }
+#rules ul { margin: .2rem 0; padding-left: 1.3rem; }
+#rules li { margin: .2rem 0; }
+#rules p { margin: .3rem 0; }

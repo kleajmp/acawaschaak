@@ -215,6 +215,9 @@
   $('btn-start').addEventListener('click', startGame);
   $('btn-new').addEventListener('click', newGame);
   $('btn-undo').addEventListener('click', undo);
+  $('btn-rules').addEventListener('click', () => $('rules').showModal());
+  $('btn-rules-close').addEventListener('click', () => $('rules').close());
+  $('rules').addEventListener('click', e => { if (e.target === $('rules')) $('rules').close(); });
   renderNames();
   if (load()) showGame();
 })();

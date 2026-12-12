@@ -4,14 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AcaWaSchaak – De Koninklijke Escapade</title>
-<link rel="stylesheet" href="css/style.css?v=4.2">
+<link rel="stylesheet" href="css/style.css?v=4.3">
 </head>
 <body>
 <header>
-  <img class="logo" src="img/logo-wit.svg?v=4.2" alt="ACAWA">
-  <h1>De Koninklijke Escapade <small>v4.2</small></h1>
+  <img class="logo" src="img/logo-wit.svg?v=4.3" alt="ACAWA">
+  <h1>De Koninklijke Escapade <small>v4.3</small></h1>
   <nav>
     <button id="btn-undo" class="secondary" title="Laatste zet ongedaan maken" hidden>↶ undo</button>
+    <button id="btn-rules" class="secondary">Spelregels</button>
     <button id="btn-new" class="secondary" hidden>Nieuw spel</button>
   </nav>
 </header>
@@ -36,7 +37,62 @@
   <aside id="log-wrap" class="side"><h3>Verloop</h3><ol id="log" reversed></ol></aside>
 </main>
 
-<script src="js/engine.js?v=4.2"></script>
-<script src="js/ui.js?v=4.2"></script>
+<dialog id="rules">
+  <div class="rules-head"><h2>Spelregels</h2><button id="btn-rules-close" class="secondary">sluiten</button></div>
+  <div class="rules-body">
+    <h3>Doel</h3>
+    <p>Word Koning door als eerste exact op de troon in het midden te landen, en ontsnap daarna met de kroon via een van de vier vluchthoeken. De Koning die ontsnapt, wint.</p>
+
+    <h3>Het bord</h3>
+    <ul>
+      <li>11 × 11 vakjes. De troon (♔) staat in het midden.</li>
+      <li>De vier hoekvakken zijn de vluchthoeken.</li>
+      <li>Er zijn 16 startdriehoeken langs de rand, vier per zijde.</li>
+    </ul>
+
+    <h3>Start</h3>
+    <ul>
+      <li>4 tot 16 spelers. Elke speler krijgt automatisch een eigen kleur.</li>
+      <li>De computer bepaalt willekeurig de volgorde. In die volgorde kiest iedereen een vrije startdriehoek.</li>
+    </ul>
+
+    <h3>Een beurt</h3>
+    <p>Gooi de dobbelsteen. Die bepaalt als welk schaakstuk je deze beurt speelt:</p>
+    <ul>
+      <li><b>♟ Pion:</b> 1 vakje recht vooruit (niet slaan), of 1 vakje schuin vooruit, maar alleen om te slaan. Vanaf een startdriehoek mag je ook 2 vakjes recht vooruit. "Vooruit" is weg van de rand waar je het laatst gestart bent.</li>
+      <li><b>♞ Paard:</b> L-sprong, springt over andere pionnen heen.</li>
+      <li><b>♝ Loper:</b> diagonaal, zoveel vakjes als je wilt.</li>
+      <li><b>♜ Toren:</b> recht, zoveel vakjes als je wilt.</li>
+      <li><b>♛ Koningin:</b> diagonaal of recht, zoveel vakjes als je wilt.</li>
+      <li><b>★ Joker:</b> je kiest zelf welk van de vijf stukken je speelt.</li>
+    </ul>
+    <p>Loper, Toren en Koningin kunnen niet over andere pionnen heen. Heb je geen geldige zet, dan sla je je beurt over.</p>
+
+    <h3>Slaan</h3>
+    <ul>
+      <li>Eindig je op het vak van een andere speler, dan sla je die speler.</li>
+      <li>De geslagen speler kiest een vrije startdriehoek in het kwadrant dat diagonaal tegenover het vak ligt waar hij geslagen werd. Werd hij op de troon geslagen, dan mag hij elke vrije driehoek kiezen.</li>
+      <li>Wie geslagen werd en opnieuw gestart is, slaat zijn volgende beurt over (⏸).</li>
+    </ul>
+
+    <h3>De Koning</h3>
+    <ul>
+      <li>Wie als eerste exact op de troon eindigt, wordt Koning (👑).</li>
+      <li>De Koning gooit niet meer. Hij zet elke beurt 1 vakje in een richting naar keuze en mag daarbij slaan.</li>
+      <li>Slaat een speler de Koning, dan wordt hij de nieuwe Koning op dat vak. De oude Koning herstart als gewone speler.</li>
+      <li>Bereikt de Koning een vluchthoek, dan wint hij meteen.</li>
+    </ul>
+
+    <h3>Bediening</h3>
+    <ul>
+      <li>Groene stip = mogelijke zet, rode ring = slaan.</li>
+      <li><b>undo</b> zet je laatste zet terug bij een misklik. Je worp blijft staan, opnieuw gooien kan niet.</li>
+      <li>Het spel wordt bewaard in de browser. Na herladen speel je verder.</li>
+    </ul>
+  </div>
+</dialog>
+
+<script src="js/engine.js?v=4.3"></script>
+<script src="js/ui.js?v=4.3"></script>
 </body>
 </html>
