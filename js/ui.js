@@ -141,7 +141,7 @@
     }
     if (state.phase === 'respawn') {
       const v = state.players[state.respawn.playerId];
-      st.innerHTML = `${sw(v)} <span><b>${esc(v.name)}</b> is geslagen. Kies een vrij startvak in het tegenovergestelde kwadrant.</span>`;
+      st.innerHTML = `${sw(v)} <span><b>${esc(v.name)}</b> is geslagen. Kies een vrij startvak in het tegenovergestelde kwadrant. Of gelijk waar indien je op de troon staat.</span>`;
       return;
     }
     if (state.phase === 'over') {
